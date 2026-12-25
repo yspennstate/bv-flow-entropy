@@ -1,0 +1,23 @@
+\documentclass[11pt,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ent}{\mathcal{H}}
+\begin{document}
+\begin{tikzpicture}[xscale=1.9,>=stealth]
+\draw (0,0) -- (5,0);
+\foreach \k in {0,...,5}{\draw (\k,-0.12) -- (\k,0.12);}
+\node[below] at (1.5,-0.15) {cube \(q\)};
+\node[below] at (3.5,-0.15) {cube \(q+\lfloor\phi+\eta_0\rfloor\)};
+\fill (1.6,0) circle (1.6pt) node[above] {\(z\)};
+\fill[blue!70!black] (3.3,0) circle (1.6pt) node[above] {\(u\)};
+\draw[<->] (1,0.55) -- node[above] {\(\varepsilon\phi\)} (1.6,0.55);
+\draw[<->] (1.6,1.05) -- node[above] {\(\varepsilon\eta_0\)} (3.3,1.05);
+\draw[<->] (0,-0.8) -- node[below] {\(\varepsilon=1/M\)} (1,-0.8);
+\end{tikzpicture}
+\end{document}

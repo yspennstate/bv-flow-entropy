@@ -1,0 +1,18 @@
+\documentclass[11pt,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ent}{\mathcal{H}}
+\begin{document}
+\begin{tikzpicture}[xscale=1.15,yscale=0.62,>=stealth]
+\draw[->] (-3.3,0) -- (3.4,0) node[right] {\(x/\varepsilon\)};
+\draw[->] (0,-0.2) -- (0,5) node[above] {\(-\log\) density \(+\) const};
+\draw[very thick,blue!70!black] (-3,3) -- (0,0) -- (3,3) node[right] {\(|x|/\varepsilon\)};
+\draw[thick,dashed,red!70!black] plot[domain=-3.1:3.1,samples=60] (\x,{\x*\x/2}) node[above] {\(x^2/(2\varepsilon^2)\)};
+\end{tikzpicture}
+\end{document}

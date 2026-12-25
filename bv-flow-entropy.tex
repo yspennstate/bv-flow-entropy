@@ -1,0 +1,712 @@
+\documentclass[11pt,reqno]{amsart}
+\pdfgentounicode=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\usepackage{tikz}
+\usepackage[margin=1.15in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Metric entropy of incompressible flows with velocity fields of bounded variation},pdfauthor={Yitzchak Shmalo}}
+\usepackage[capitalise,nameinlink]{cleveref}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ent}{\mathcal{H}}
+
+\title[Entropy of incompressible \(BV\) flows]{Metric entropy of incompressible flows\\ with velocity fields of bounded variation}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{December 2026}
+\subjclass[2020]{Primary 37A35; Secondary 34A36, 35Q49, 76F25}
+\keywords{Metric entropy, Ruelle inequality, regular Lagrangian flow, bounded variation, mixing}
+
+\begin{document}
+
+\begin{abstract}
+The time-one map of an incompressible flow on the torus \(\T^d\), driven by a time periodic velocity field \(b\) of bounded variation, has finite metric entropy, at most \(d\int_0^1|Db_t|(\T^d)\,dt\). For velocity fields in the Sobolev space \(W^{1,1}\) we also prove the Ruelle inequality for the derivative in measure of the flow, and a bound by the positive eigenvalues of the symmetric part of \(\nabla b\). This answers a question of Bru\'e, Colombo and Johansson, except for the Ruelle inequality for \(BV\) fields, which remains open. The proof adds independent noise to the initial and final positions and follows the differential entropy of the pair in time.
+\end{abstract}
+
+\maketitle
+\pagestyle{plain}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection*{The question}
+\leavevmode\phantomsection\label{nt:setting}Let \(d\ge2\), let \(\T^d=\R^d/\Z^d\) carry the Lebesgue measure, and let \(b=b_t(x)\) be a vector field on \(\T^d\) with \(\operatorname{div}b=0\), with \(b_{t+1}=b_t\), and with \(b\in L^1(0,1;BV(\T^d;\R^d))\). There is a unique regular Lagrangian flow \(X_t\) of \(b\): for almost every \(x\) the curve \(t\mapsto X_tx\) is absolutely continuous, solves \(\dot X_tx=b_t(X_tx)\), starts at \(x\), and \(X_t\) preserves the Lebesgue measure. On \(\R^d\) this is the theory of DiPerna and Lions~\cite{DPL} and Ambrosio~\cite{Ambrosio}, stated with conditions at infinity; the form on the torus used here is \cref{lem:flow}. By uniqueness \(X_N=X_1^N\) for every integer \(N\ge1\), so that \(X_1\) is a measure preserving transformation of \(\T^d\). We write \(h(X_1)\) for its metric entropy. \leavevmode\phantomsection\label{nt:Db}By \(|Db_t|\) we denote the total variation on \(\T^d\) of the matrix valued measure \(Db_t\), computed with the operator norm \(\|\cdot\|\) on matrices, so that
+\begin{equation}\label{eq:translation}
+\int_{\T^d}|b_t(x+v)-b_t(x)|\,dx\le |v|\,|Db_t|\qquad(v\in\R^d).
+\end{equation}
+
+Bru\'e, Colombo and Johansson~\cite[Question~1.3]{BCJ} ask whether \(h(X_1)\) is finite when \(b\) is in \(BV\), or even in the Sobolev space \(W^{1,1}\), and whether the Ruelle inequality remains valid. Here the Lyapunov exponents are those of the derivative in measure of the flow, constructed in~\cite[Theorem~1.1]{BCJ}.
+
+\subsection*{Results}
+
+We prove that \(h(X_1)\) is finite for both classes and that the Ruelle inequality holds in \(W^{1,1}\).
+
+\begin{theorem}\label{thm:bv}
+\leavevmode\phantomsection\label{nt:X}
+Let \(b\in L^1(0,1;BV(\T^d;\R^d))\) be divergence free and of period one in time, and let \(X\) be its regular Lagrangian flow. Then
+\[
+h(X_1)\le d\int_0^1|Db_t|\,dt .
+\]
+\end{theorem}
+
+In words, the entropy of the time-one map is at most \(d\) times the total variation of the velocity field accumulated over one period.
+
+\begin{theorem}\label{thm:w11}
+If moreover \(b\in L^1(0,1;W^{1,1}(\T^d;\R^d))\), then
+\[
+h(X_1)\le\int_{\T^d}\sum_i\lambda_i^+(x)\,m_i(x)\,dx ,
+\]
+where \(\lambda_i(x)\) are the Lyapunov exponents of the derivative in measure of the flow, \(m_i(x)\) their multiplicities and \(\lambda^+=\max(\lambda,0)\).
+\end{theorem}
+
+\leavevmode\phantomsection\label{nt:Sigma}For \(W^{1,1}\) fields there is an explicit bound which sees only the symmetric part \(\Sigma_t=\frac12(\nabla b_t+\nabla b_t^{*})\) of the derivative. Let \(\operatorname{tr}^+\Sigma_t\) be the sum of its positive eigenvalues.
+
+\begin{corollary}\label{cor:half}
+Under the assumption of \cref{thm:w11},
+\[
+h(X_1)\le\int_0^1\int_{\T^d}\operatorname{tr}^+\Sigma_t(x)\,dx\,dt\le\Bigl\lfloor\frac d2\Bigr\rfloor\int_0^1\int_{\T^d}\|\nabla b_t(x)\|\,dx\,dt .
+\]
+\end{corollary}
+
+\leavevmode\phantomsection\label{nt:psi}The constant \(d\) in \cref{thm:bv} can also be improved, mostly on the singular part of the derivative; on the absolutely continuous part the gain is only at matrices which are not multiples of orthogonal matrices. Let \(\eta_1\) be a random vector in \(\R^d\) with density proportional to \(e^{-|x|}\), for a matrix \(A\) let \(\psi(A)=\E|A\eta_1|\), and write \(Db_t=\nabla b_t\,dx+D^sb_t\) for the decomposition of \(Db_t\) into its absolutely continuous and singular parts.
+
+\begin{proposition}\label{prop:singular}
+\leavevmode\phantomsection\label{nt:alpha}Under the assumptions of \cref{thm:bv},
+\[
+h(X_1)\le\int_0^1\Bigl(\int_{\T^d}\psi(\nabla b_t(x))\,dx+\alpha_d\,|D^sb_t|(\T^d)\Bigr)dt,
+\qquad\alpha_d=\frac{d\,\Gamma(d/2)}{\sqrt\pi\,\Gamma((d+1)/2)} .
+\]
+Here \(\psi(A)\le\min\{d\,\|A\|,\sqrt{d+1}\,\|A\|_{F}\}\), with \(\|A\|_F\) the Frobenius norm.
+\end{proposition}
+
+For instance \(\alpha_2=4/\pi\) and \(\alpha_3=3/2\), and \(\alpha_d\) grows like \(\sqrt{2d/\pi}\).
+
+\subsection*{What was known}
+For a smooth measure preserving map the inequality of \cref{thm:w11} is Ruelle's~\cite{Ruelle}. \leavevmode\phantomsection\label{nt:spaces}If \(b\) takes values in \(W^{1,p}\) with \(p>1\), the flow satisfies Lusin--Lipschitz estimates~\cite{ALM,CDL}, and Bru\'e, Colombo and Johansson proved the Ruelle inequality, hence the finiteness of the entropy~\cite[Theorem~1.2]{BCJ}. The same authors proved Pesin's formula, that is equality, for \(b\in L^1(0,1;W^{1+\theta,1})\) with \(\theta\in(0,1)\)~\cite[Theorem~1.1]{BCJPesin}. For \(p=1\) the flow is still differentiable in the weaker sense of convergence in measure. On \(\R^d\) this was proved by Le Bris and Lions~\cite{LBL} for \(W^{1,1}\) fields, under a growth condition at infinity, and by Bianchini and De Nitti~\cite{BDN} for compactly supported, nearly incompressible \(BV\) fields. Bru\'e, Colombo and Johansson use this derivative on the torus to define the Lyapunov exponents~\cite{BCJ}. There are also well posedness and regularity results at or near \(p=1\). Bouchut and Crippa proved existence, uniqueness and stability of regular Lagrangian flows when the derivative of \(b_t\) is a singular integral of an integrable function, a class which contains \(W^{1,1}\)~\cite{BouchutCrippa}, and Nguyen proved quantitative stability for \(BV\) fields with bounded divergence~\cite{QHNguyen}. For flows with bounded compressibility, Jabin proved compactness for bounded time independent fields: for \(SBV\) fields whose jump set has locally finite area, and in dimension two for \(BV\) fields satisfying a directional condition~\cite{JabinODE}. For \(W^{1,1}\) fields on \(\R^d\), Borrin and Nariyoshi show that, outside sets of arbitrarily small measure, the flow is uniformly continuous with an explicit modulus~\cite{BorrinNariyoshi}. Topological entropy behaves differently: among time periodic velocity fields on \(\T^2\) with a fixed non-Lipschitz Osgood modulus of continuity, a generic one has a time-one map of infinite topological entropy~\cite{JM}.
+
+The question is tied to Bressan's mixing problem~\cite{Bressan}, where one asks how much \(\int_0^T|Db_t|\,dt\) is needed to mix a set down to a given small scale. For \(p>1\), Crippa and De Lellis obtained such bounds from quantitative estimates on the flow~\cite{CDL}, and L\'eger gave a proof by harmonic analysis~\cite{Leger}. For \(p>1\), mixing scales defined by negative Sobolev norms, and in Seis' work also by a transportation distance, \leavevmode\phantomsection\label{nt:lp}decay at most exponentially in \(\int_0^T\|\nabla b_t\|_{L^p}\,dt\)~\cite{Seis,IKX}, and Alberti, Crippa and Mazzucato give two dimensional flows, with velocity bounded in \(W^{1,p}\) uniformly in time, which attain the exponential rate~\cite{ACM}. How much regularity of the transported density survives rough velocity fields is studied in~\cite{Jabin,BN}, and with heat flow methods in~\cite{BCDPJ}. For \(p=1\) less is known. Borrin and Nariyoshi obtain lower bounds on mixing scales for \(W^{1,1}\) fields~\cite{BorrinNariyoshi}. \leavevmode\phantomsection\label{nt:hardy}For smooth periodic flows, Had\v{z}i\'c, Seeger, Smart and Street bound the growth of a Bianchini semi-norm of a transported set by \(\int\|Db_t\|_{h^1}\,dt\), where \(h^1\) is the local Hardy space~\cite{HSS}. Cooperman proves the linear bound for shears of class \(W^{1,1}\) on the two dimensional torus~\cite{Cooperman}. Huysmans and Said give, for time independent divergence free \(BV\) fields, a lower bound for the \(W^{-1,1}\) norm of a transported scalar, with an iterated exponential in the constant~\cite{HuysmansSaid}. For two sets, two recent preprints show what can happen: Bou-Rabee and Cooperman construct flows which mix superexponentially fast in the cost~\cite{BRC}, and Leccese proves lower bounds for the cost of mixing the half-torus stripe by \(BV\) fields~\cite{Leccese}.
+
+\begin{remark}\label{rem:planar}
+\leavevmode\phantomsection\label{nt:planar}In the plane the entropy vanishes for a class of velocity fields which do not depend on time. Let \(d=2\), let \(b\) be bounded, divergence free, of bounded variation and independent of \(t\), with compact support in the open square \((0,1)^2\), and regard it as a periodic field on \(\T^2\). Then \(h(X_1)=0\). Entropy is not discussed in~\cite{BonicattoMarconi}, but the statement follows from~\cite[Theorem~1.3]{BonicattoMarconi}: for every \(\varepsilon>0\) there are a set \(\mathcal N\) of measure at most \(\varepsilon\) and a constant \(L_\varepsilon\) such that \(|X_tx-X_tx'|\le L_\varepsilon(1+t)\,|x-x'|\) for all \(t\ge0\) and all \(x,x'\) outside \(\mathcal N\). Here \(X\) is the flow on \(\R^2\) of \(b\) extended by zero. A trajectory which is outside the support at one time is constant, so this flow keeps the square \([0,1)^2\), and on the square it is the flow on \(\T^2\).
+
+\leavevmode\phantomsection\label{nt:count}Let \(M\) be a power of \(2\), let \(Q\) be the partition of \([0,1)^2\) into \(M^2\) squares of side \(1/M\), and let \(\mathcal W_\delta\) be the set of points within distance \(\delta\) of a side of one of these squares, a set of measure at most \(4M\delta\). For \(0<\vartheta<1\) let \(\mathcal E_N\) be the set of points \(x\notin\mathcal N\) for which at most \(\vartheta N\) of the points \(X_ix\), \(0\le i<N\), lie in \(\mathcal W_\delta\). Invariance of the measure and Markov's inequality show that the complement of \(\mathcal E_N\) has measure at most \(\varepsilon+4M\delta/\vartheta\). Cover the square by \(J_N\le(2L_\varepsilon(1+N)/\delta+1)^2\) small squares of diameter less than \(\delta/(L_\varepsilon(1+N))\). If \(x,x'\in\mathcal E_N\) lie in the same small square, then \(|X_ix-X_ix'|<\delta\) for \(i<N\), so that \(X_ix\) and \(X_ix'\) lie in the same square of \(Q\) unless \(X_ix\in\mathcal W_\delta\). Hence the points of \(\mathcal E_N\) in one small square show at most \(M^{2\vartheta N}\) different sequences \((QX_ix)_{i<N}\). Splitting according to whether \(x\in\mathcal E_N\), we find for uniform \(x\)
+\[
+H\bigl((QX_ix)_{i<N}\bigr)\le\log2+\log J_N+2N\Bigl(\vartheta+\varepsilon+\frac{4M\delta}{\vartheta}\Bigr)\log M .
+\]
+Divide by \(N\), let \(N\to\infty\), then \(\delta\to0\), \(\varepsilon\to0\) and \(\vartheta\to0\). This gives \(h(X_1,Q)=0\), and the partitions \(Q\) with \(M=2,4,8,\dots\) generate. So the Ruelle inequality holds trivially for these fields, and the bound of \cref{thm:bv} is not sharp for them unless \(b=0\).
+\end{remark}
+
+\subsection*{The idea}
+\leavevmode\phantomsection\label{nt:idea}The usual proof of the Ruelle inequality counts how many cubes of a fine grid are met by the image of one cube. For \(p=1\) one controls the flow only outside a set whose image may spread over many cubes, and we do not know how to run that count. Instead, take \(z\) uniform on \(\T^d\), add independent noise of size \(\varepsilon\) to \(z\) and to \(X_tz\), and consider the joint density of the two noisy points. With a noise density proportional to \(e^{-|x|}\), the logarithm of this joint density is Lipschitz with constant \(1/\varepsilon\), whatever the flow does. The time derivative of its differential entropy then involves only increments \(b_t(y+\varepsilon\eta)-b_t(y)\) of the velocity field, multiplied by a factor at most \(1/\varepsilon\), and \eqref{eq:translation} bounds its integral by \(d\,|Db_t|\). This gives \cref{thm:bv}, and keeping the direction of \(Db_t\) gives \cref{prop:singular}. In \(W^{1,1}\) the same derivative has a limit as \(\varepsilon\to0\), which is the time derivative of an explicit function of the derivative of the flow, and this function is at most \(\sum\log^+\) of its singular values plus a constant depending only on \(d\). Iterating and dividing by the number of periods gives \cref{thm:w11}. The pair is drawn in \cref{fig:pair}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.append style={text=black},scale=3.6,>=stealth]
+\draw (0,0) rectangle (1,1);
+\foreach \k in {0.2,0.4,0.6,0.8}{\draw[gray!45] (\k,0)--(\k,1); \draw[gray!45] (0,\k)--(1,\k);}
+\fill (0.30,0.46) circle (0.014) node[below left] {\(z\)};
+\draw[dashed,blue!70!black] (0.30,0.46) circle (0.15);
+\fill[blue!70!black] (0.38,0.56) circle (0.014) node[above right,fill=white,inner sep=1pt] {\(u=z+\varepsilon\eta_0\)};
+\draw[->] (1.12,0.5) -- node[above] {\(X_t\)} (1.48,0.5);
+\begin{scope}[shift={(1.6,0)}]
+\draw (0,0) rectangle (1,1);
+\begin{scope}
+\clip (0,0) rectangle (1,1);
+\foreach \k in {-0.4,-0.2,0,0.2,0.4,0.6,0.8,1,1.2}{
+\draw[gray!45] plot[domain=0:1,samples=40] ({\x},{\k+0.14*sin(360*\x)});
+\draw[gray!45] plot[domain=0:1,samples=40] ({\k+0.22*sin(360*\x)},{\x});}
+\end{scope}
+\fill (0.50,0.40) circle (0.014) node[below right,fill=white,inner sep=1pt] {\(y_t=X_tz\)};
+\draw[dashed,red!70!black] (0.50,0.40) circle (0.15);
+\fill[red!70!black] (0.42,0.52) circle (0.014) node[above=3pt,fill=white,inner sep=1pt] {\(w_t=y_t+\varepsilon\eta_1\)};
+\end{scope}
+\end{tikzpicture}
+\caption{The noisy pair. Left: the uniform point \(z\) and the noisy start \(u\). Right: the image \(y_t\) of \(z\) under the flow and its noisy version \(w_t\). The dashed circles have radius of order \(\varepsilon\), the scale of the independent noises \(\eta_0,\eta_1\). The proof follows the differential entropy of \((u,w_t)\) as \(t\) varies; no estimate on the deformed grid is used.}
+\label{fig:pair}
+\end{figure}
+
+\Cref{sec:flow} fixes the flow on the torus. The noisy pair and \cref{lem:derivative} are set up in \cref{sec:blur}. \Cref{sec:bv} proves \cref{thm:bv,prop:singular}, \cref{sec:diff} recalls the differentiability of the flow, \cref{sec:w11} proves \cref{thm:w11,cor:half}, \cref{sec:colour} applies the method to mixing of many colours, and \cref{sec:open} states what is not proved.
+
+\section{The flow on the torus}\label{sec:flow}
+
+The theory of flows of fields of bounded variation is usually stated on \(\R^d\), with conditions at infinity. This section gives the form on the torus that is used below.
+
+\begin{lemma}\label{lem:flow}
+\leavevmode\phantomsection\label{nt:loc}Let \(b\in L^1_{\mathrm{loc}}([0,\infty);BV(\T^d;\R^d))\) be divergence free. There is a map \((t,z)\mapsto X_tz\in\T^d\) such that for almost every \(z\) the curve \(t\mapsto X_tz\) is locally absolutely continuous, starts at \(z\) and solves \(\dot X_tz=b_t(X_tz)\) for almost every \(t\), and such that every \(X_t\) preserves the Lebesgue measure. Two maps with these properties agree for almost every \(z\).
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:Psi}We use the local theory of Ambrosio, Colombo and Figalli~\cite{ACF}. Regard \(b\) as a \(\Z^d\)-periodic field on \((0,T_*)\times\R^d\) with \(T_*>0\). It is locally integrable, divergence free and locally of bounded variation in \(x\), so the two assumptions of~\cite[Section~3]{ACF} hold (see Remark~3.1 there), as does the bound~\cite[(5.1)]{ACF} on the divergence. By~\cite[Theorem~5.7]{ACF} there is a unique maximal regular flow \(\Psi\) of \(b\) on \(\R^d\) in the sense of~\cite[Definition~4.4]{ACF}: for almost every \(x\) there are a time \(\zeta(x)\in(0,T_*]\) and a solution \(\Psi(\cdot,x)\) on \([0,\zeta(x))\) with \(\Psi(0,x)=x\), and \(\limsup_{t\uparrow\zeta(x)}|\Psi(t,x)|=\infty\) if \(\zeta(x)<T_*\). Since \(\operatorname{div}b=0\), the compressibility constant equals one on every bounded open set, and on letting the set grow we see that the image under \(\Psi(t,\cdot)\) of the Lebesgue measure on \(\{\zeta>t\}\) is at most the Lebesgue measure. For \(k\in\Z^d\) the map \((t,x)\mapsto\Psi(t,x+k)-k\), with the time \(\zeta(x+k)\), is again such a flow, so \(\Psi(t,x+k)=\Psi(t,x)+k\) and \(\zeta(x+k)=\zeta(x)\) almost everywhere. Cutting \(\R^d\) into unit cubes and translating the pieces, we find that the image of the Lebesgue measure on \(\{z\in\T^d:\zeta(z)>t\}\) under \(z\mapsto\Psi(t,z)\) mod \(\Z^d\) is at most the Lebesgue measure of \(\T^d\). Hence
+\[
+\int_{[0,1)^d}\int_0^{\zeta(x)}|b_s(\Psi(s,x))|\,ds\,dx\le\int_0^{T_*}\|b_s\|_{L^1(\T^d)}\,ds<\infty .
+\]
+So for almost every \(x\) the curve \(\Psi(\cdot,x)\) has finite length, hence is bounded, and therefore \(\zeta(x)=T_*\). Thus \(X_tz=\Psi(t,z)\) mod \(\Z^d\) is defined for \(t<T_*\); it sends the Lebesgue probability on \(\T^d\) to a probability which is at most the Lebesgue measure, hence equal to it. By uniqueness the flows obtained for different \(T_*\) agree where both are defined.
+
+\leavevmode\phantomsection\label{nt:Psitwo}If \(X'\) is another map as in the statement, its continuous lift \(\Psi'\) to \(\R^d\) with \(\Psi'(0,x)=x\) commutes with the integer translations and preserves the Lebesgue measure of \(\R^d\). So up to any finite time smaller than \(T_*\), \(\Psi'\) is a regular flow on every ball in the sense of~\cite[Definition~4.1]{ACF}, and~\cite[Theorem~5.7(b)]{ACF} gives \(\Psi'=\Psi\) up to that time.
+\end{proof}
+
+For \(b\) of period one, following \(X_1\) by the flow for a time in \([0,1]\) gives a map with the properties of the lemma on \([1,2]\), and repeating this gives one on every later interval. Hence \(X_{t+1}=X_t\circ X_1\), and in particular \(X_N=X_1^N\).
+
+\section{The noisy pair}\label{sec:blur}
+
+\leavevmode\phantomsection\label{nt:g}Let \(g(x)=e^{-|x|}/Z_d\) on \(\R^d\), where \(Z_d\) normalises \(g\) to a probability density, and let \(\eta_0,\eta_1\) be independent random vectors with density \(g\). The radius \(|\eta_0|\) has a Gamma distribution with parameter \(d\), so that
+\[
+\E|\eta_0|=d,\qquad \E\,\eta_0\eta_0^{*}=(d+1)I ,
+\]
+where the star denotes the transpose.
+\leavevmode\phantomsection\label{nt:G}For \(\varepsilon>0\) let \(G_\varepsilon(x)=\sum_{k\in\Z^d}\varepsilon^{-d}g((x+k)/\varepsilon)\), a density on \(\T^d\). Since \(|\nabla g|=g\) away from the origin, \(G_\varepsilon\) is Lipschitz, bounded away from zero, and \(|\nabla G_\varepsilon|\le G_\varepsilon/\varepsilon\) almost everywhere. This is the reason for the exponential kernel (\cref{fig:kernel}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.append style={text=black},xscale=1.15,yscale=0.62,>=stealth]
+\draw[->] (-3.3,0) -- (3.4,0) node[right] {\(x/\varepsilon\)};
+\draw[->] (0,-0.2) -- (0,5) node[above] {\(-\log\) density \(+\) const};
+\draw[very thick,blue!70!black] (-3,3) -- (0,0) -- (3,3) node[right] {\(|x|/\varepsilon\)};
+\draw[thick,dashed,red!70!black] plot[domain=-3.1:3.1,samples=60] (\x,{\x*\x/2}) node[above] {\(x^2/(2\varepsilon^2)\)};
+\end{tikzpicture}
+\caption{Minus the logarithm of the noise density in one dimension, up to a constant. For the exponential kernel (solid) the slope has size \(1/\varepsilon\) everywhere, and mixtures of its translates inherit this bound; hence \(|\nabla_c\log p_t|\le1/\varepsilon\) whatever the flow does. For a Gaussian kernel of the same scale (dashed) the slope is unbounded.}
+\label{fig:kernel}
+\end{figure}
+
+\leavevmode\phantomsection\label{nt:pair}Let \(z\) be uniform on \(\T^d\) and independent of \((\eta_0,\eta_1)\), and put
+\[
+u=z+\varepsilon\eta_0,\qquad y_t=X_tz,\qquad w_t=y_t+\varepsilon\eta_1\qquad(\text{mod }\Z^d).
+\]
+\leavevmode\phantomsection\label{nt:pt}The pair \((u,w_t)\) has the density
+\begin{equation}\label{eq:pt}
+p_t(a,c)=\int_{\T^d}G_\varepsilon(a-z)\,G_\varepsilon(c-X_tz)\,dz .
+\end{equation}
+Both marginals are uniform, because \(X_t\) preserves the measure; \(p_t\) is bounded above and below by positive constants depending on \(\varepsilon\); and \(|\nabla_ap_t|,|\nabla_cp_t|\le p_t/\varepsilon\). \leavevmode\phantomsection\label{nt:S}Let
+\[
+S_\varepsilon(t)=-\int_{\T^d}\int_{\T^d}p_t\log p_t\,da\,dc
+\]
+be the differential entropy of \((u,w_t)\), and \(s_t=\nabla_c\log p_t\), so that \(|s_t|\le1/\varepsilon\).
+
+\begin{lemma}\label{lem:derivative}
+The function \(S_\varepsilon\) is locally absolutely continuous on \([0,\infty)\), and for almost every \(t\)
+\begin{equation}\label{eq:derivative}
+S_\varepsilon'(t)=\E\bigl[(b_t(w_t)-b_t(y_t))\cdot s_t(u,w_t)\bigr].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:Ceps}Fix \(c\). Since \(X_t\) preserves the measure, \(X_tz\ne c\) for almost every \((t,z)\), and \(G_\varepsilon\) is differentiable away from \(\Z^d\). Hence for almost every \(z\) the function \(t\mapsto G_\varepsilon(c-X_tz)\) is absolutely continuous with derivative \(-\nabla G_\varepsilon(c-X_tz)\cdot b_t(X_tz)\) almost everywhere. Therefore \(t\mapsto p_t(a,c)\) is absolutely continuous and
+\[
+\partial_tp_t(a,c)=-\int_{\T^d}G_\varepsilon(a-z)\,\nabla G_\varepsilon(c-X_tz)\cdot b_t(X_tz)\,dz,
+\]
+which is bounded in absolute value by \(C_\varepsilon\|b_t\|_{L^1}\), uniformly in \((a,c)\), where \(C_\varepsilon\) depends only on \(\varepsilon\) and \(d\). As \(p_t\) stays in a compact subset of \((0,\infty)\) and \(\int\int p_t=1\), the function \(S_\varepsilon\) is absolutely continuous with \(S_\varepsilon'=-\int\int\partial_tp_t\log p_t\). Inserting the formula for \(\partial_tp_t\) and integrating by parts in \(c\) gives
+\[
+S_\varepsilon'(t)=-\E\bigl[b_t(y_t)\cdot s_t(u,w_t)\bigr].
+\]
+On the other hand, since \(\int p_t(a,c)\,da=1\),
+\[
+\E\bigl[b_t(w_t)\cdot s_t(u,w_t)\bigr]=\int_{\T^d}b_t(c)\cdot\nabla_c\Bigl(\int_{\T^d}p_t(a,c)\,da\Bigr)dc=0 .
+\]
+Adding the two identities gives \eqref{eq:derivative}.
+\end{proof}
+
+\section{Entropy of \texorpdfstring{\(BV\)}{BV} flows}\label{sec:bv}
+
+The variable \(y_t\) is uniform on \(\T^d\) and independent of \(\eta_1\). By \cref{lem:derivative}, \(|s_t|\le1/\varepsilon\) and \eqref{eq:translation},
+\begin{equation}\label{eq:rate}
+|S_\varepsilon'(t)|\le\frac1\varepsilon\int_{\R^d}g(v)\int_{\T^d}|b_t(x+\varepsilon v)-b_t(x)|\,dx\,dv\le d\,|Db_t| .
+\end{equation}
+\leavevmode\phantomsection\label{nt:Phi}For a real \(d\times d\) matrix \(A\) let \(\Phi(A)=\ent(\eta_1-A\eta_0)\), where \(\ent\) is the differential entropy on \(\R^d\). \leavevmode\phantomsection\label{nt:wzero}At time \(0\) the variable \(u\) is uniform and independent of \((\eta_0,\eta_1)\), and \(w_0=u+\varepsilon(\eta_1-\eta_0)\). Reducing a random vector modulo \(\Z^d\) does not increase its differential entropy, so
+\begin{equation}\label{eq:initial}
+S_\varepsilon(0)\le d\log\varepsilon+\Phi(I).
+\end{equation}
+
+\begin{lemma}\label{lem:cubes}
+\leavevmode\phantomsection\label{nt:Cd}There is a constant \(C_d\) such that for every integer \(N\ge1\)
+\[
+h(X_N)\le\liminf_{M\to\infty}\bigl(S_{1/M}(N)+d\log M\bigr)+C_d ,
+\]
+where \(M\) runs through the powers of \(2\).
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:Q}Let \(M\) be a positive integer, \(\varepsilon=1/M\), and \(Q\) the partition of \(\T^d\) into cubes of side \(\varepsilon\). We write \(Qx\) for the index in \((\Z/M\Z)^d\) of the cube containing \(x\), and \(H\) for the Shannon entropy of discrete random variables. The oscillation of \(\log p_N\) on a product of two cubes is at most \(2\sqrt d\), and comparing \(p_N\) with its average on each product gives
+\[
+H(Qu,Qw_N)\le S_\varepsilon(N)-2d\log\varepsilon+2\sqrt d .
+\]
+\leavevmode\phantomsection\label{nt:qphi}Write \(Mz=q+\phi\) with \(q\in(\Z/M\Z)^d\) and \(\phi\in[0,1)^d\). Then \(q\) and \(\phi\) are independent and uniform, and \(Qz-Qu\equiv-\lfloor\phi+\eta_0\rfloor\) modulo \(M\), so \(H(Qz-Qu)\) is bounded by a constant depending only on \(d\) (\cref{fig:cubes}). The same holds for \(Qy_N-Qw_N\), because \(y_N\) is uniform and independent of \(\eta_1\). Hence \(H(Qz,Qy_N)\le H(Qu,Qw_N)+C\). Since \(H(Qz)=d\log M\), we obtain
+\[
+H(Qy_N\mid Qz)\le S_\varepsilon(N)-d\log\varepsilon+C_d .
+\]
+\leavevmode\phantomsection\label{nt:hQ}Now \(h(X_N,Q)\le H(Q\circ X_N\mid Q)=H(Qy_N\mid Qz)\). For \(M=2,4,8,\dots\) these partitions increase and generate the Borel \(\sigma\)-algebra, so \(h(X_N)=\lim h(X_N,Q)\)~\cite[Chapter~4]{Walters}.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.append style={text=black},xscale=1.9,>=stealth]
+\draw (0,0) -- (5,0);
+\foreach \k in {0,...,5}{\draw (\k,-0.12) -- (\k,0.12);}
+\node[below] at (1.5,-0.15) {cube \(q\)};
+\node[below] at (3.5,-0.15) {cube \(q+\lfloor\phi+\eta_0\rfloor\)};
+\fill (1.6,0) circle (1.6pt) node[above] {\(z\)};
+\fill[blue!70!black] (3.3,0) circle (1.6pt) node[above] {\(u\)};
+\draw[<->] (1,0.55) -- node[above] {\(\varepsilon\phi\)} (1.6,0.55);
+\draw[<->] (1.6,1.05) -- node[above] {\(\varepsilon\eta_0\)} (3.3,1.05);
+\draw[<->] (0,-0.8) -- node[below] {\(\varepsilon=1/M\)} (1,-0.8);
+\end{tikzpicture}
+\caption{The cube counting behind \cref{lem:cubes}, in one coordinate. With \(Mz=q+\phi\), the cube of \(u=z+\varepsilon\eta_0\) is the cube of \(z\) shifted by \(\lfloor\phi+\eta_0\rfloor\). The law of this shift does not depend on \(\varepsilon\), so passing from noisy to exact cube indices costs a bounded amount of entropy.}
+\label{fig:cubes}
+\end{figure}
+
+\begin{proof}[Proof of \cref{thm:bv}]
+By \eqref{eq:rate}, \eqref{eq:initial} and periodicity,
+\[
+S_\varepsilon(N)-d\log\varepsilon\le\Phi(I)+dN\int_0^1|Db_t|\,dt .
+\]
+\Cref{lem:cubes} and the identity \(h(X_N)=h(X_1^N)=N\,h(X_1)\) give \(N\,h(X_1)\le dN\int_0^1|Db_t|\,dt+\Phi(I)+C_d\). Divide by \(N\) and let \(N\to\infty\).
+\end{proof}
+
+The bound \eqref{eq:translation} forgets the direction in which \(b_t\) varies. Keeping it gives \cref{prop:singular}.
+
+\begin{proof}[Proof of \cref{prop:singular}]
+\leavevmode\phantomsection\label{nt:polar}Write \(Db_t=\omega_t\,\mu_t\), where \(\mu_t=|Db_t|\) is the total variation measure and \(\|\omega_t\|=1\) \(\mu_t\)-almost everywhere. If \(b^\sharp\) is a mollification of \(b_t\), then \(\nabla b^\sharp v\) is the mollification of the vector measure \(\omega_tv\,\mu_t\), so that \(\int|b^\sharp(x+v)-b^\sharp(x)|\,dx\le\int|\omega_tv|\,d\mu_t\). Letting the mollifier shrink,
+\[
+\int_{\T^d}|b_t(x+v)-b_t(x)|\,dx\le\int_{\T^d}|\omega_t(x)\,v|\,d\mu_t(x)\qquad(v\in\R^d).
+\]
+Use this in place of \eqref{eq:translation} in the first inequality of \eqref{eq:rate}. It gives \(|S_\varepsilon'(t)|\le\int_{\T^d}\psi(\omega_t)\,d\mu_t\), a measurable function of \(t\) since it equals \(\int_{\R^d}g(v)\,|(Db_t)v|(\T^d)\,dv\). The rest of the proof of \cref{thm:bv} is unchanged, and yields \(h(X_1)\le\int_0^1\int\psi(\omega_t)\,d\mu_t\,dt\).
+
+The function \(\psi\) is homogeneous of degree one, and the two parts of \(Db_t\) are mutually singular. Hence \(\int\psi(\omega_t)\,d\mu_t\) is the sum of \(\int\psi(\nabla b_t)\,dx\) and of \(\int\psi(\omega_t)\,d|D^sb_t|\). \leavevmode\phantomsection\label{nt:rankone}By Alberti's rank one theorem~\cite{Alberti}, \(\omega_t\) is a tensor product \(f\otimes\nu\) for \(|D^sb_t|\)-almost every point, with unit vectors \(f,\nu\) depending on the point. Then \(|\omega_t\eta_1|=|\nu\cdot\eta_1|\), whose expectation is the mean absolute value of one coordinate of \(\eta_1\) by rotation invariance. Writing \(\eta_1\) as its length, of mean \(d\), times an independent uniform unit vector gives the value \(\alpha_d\) (\cref{fig:jump}). Finally \(\psi(A)\le\|A\|\,\E|\eta_1|=d\,\|A\|\), and \(\psi(A)^2\le\E|A\eta_1|^2=(d+1)\,\|A\|_F^2\).
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.append style={text=black},scale=1,>=stealth]
+\fill[gray!18] (-0.65,-1.6) rectangle (0,1.6);
+\draw[very thick] (0,-1.6) -- (0,1.6) node[above] {jump set};
+\foreach \k in {-1.2,-0.4,0.4,1.2}{
+\draw[->,blue!70!black] (-1.6,\k-0.3) -- (-1.6,\k+0.3);
+\draw[->,red!70!black] (1.6,\k+0.3) -- (1.6,\k-0.3);}
+\draw[->] (0,-0.9) -- node[below] {\(\nu\)} (0.9,-0.9);
+\fill (-0.3,0.3) circle (1.6pt) node[left] {\(y\)};
+\fill (0.35,0.8) circle (1.6pt) node[right] {\(y+v\)};
+\draw[dashed] (-0.3,0.3) -- (0.35,0.8);
+\draw[<->] (-0.65,-1.85) -- node[below] {width \(|\nu\cdot v|\)} (0,-1.85);
+\end{tikzpicture}
+\caption{The singular part. Across a jump set with normal \(\nu\) the field changes by a multiple of a unit vector \(f\), and the vanishing of the divergence forces \(f\cdot\nu=0\): the velocities on the two sides slide along the interface. The increment \(b_t(y+v)-b_t(y)\) sees the jump only if the segment crosses the interface, which happens for \(y\) in a strip whose width is proportional to \(|\nu\cdot v|\). Averaging over \(v=\eta_1\) gives \(\alpha_d\).}
+\label{fig:jump}
+\end{figure}
+
+\section{Differentiability in measure}\label{sec:diff}
+
+From now on \(b\in L^1(0,1;W^{1,1})\). \leavevmode\phantomsection\label{nt:A}Fix an integer \(N\ge1\). Since \(\int_{\T^d}\int_0^N\|\nabla b_t(X_tz)\|\,dt\,dz=\int_0^N\|\nabla b_t\|_{L^1}dt\) is finite, for almost every \(z\) the linear equation
+\[
+\tfrac d{dt}A_t(z)=\nabla b_t(X_tz)\,A_t(z),\qquad A_0(z)=I,
+\]
+has a unique absolutely continuous solution on \([0,N]\), and \(\det A_t(z)=1\) because the trace of \(\nabla b_t\) vanishes. \leavevmode\phantomsection\label{nt:delta}For \(r>0\) and \(v\in\R^d\) let \(\delta_t(z,v)\) be the continuous lift to \(\R^d\) of \(t\mapsto X_t(z+rv)-X_tz\) with \(\delta_0=rv\).
+
+\leavevmode\phantomsection\label{nt:LBL}Differentiability in measure is due to Le Bris and Lions~\cite[Theorem~4.1 and Remark~4.1]{LBL}. Their theorem is stated for fields on \(\R^d\) such that \(b/(1+|x|)\) lies in \(L^1+L^\infty\) (in \(L^1_t(L^1+L^\infty)\) for time dependent fields), which a periodic \(W^{1,1}\) field need not satisfy when \(d\ge3\). They remark that on the torus the equivalence between the differential equation and the transport equation, on which their argument rests, holds without this condition, and the torus form of the statement is given in~\cite[(4.12)--(4.13)]{BCJ}. For completeness we give a direct proof on the torus.
+
+\begin{lemma}\label{lem:diff}
+\leavevmode\phantomsection\label{nt:rho}For every \(\rho>0\), \(\sup_{t\le N}|\delta_t(z,v)/r-A_t(z)v|\to0\) in measure on \(\T^d\times\{|v|\le\rho\}\) as \(r\to0\).
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:R}Put \(\Delta_t=\delta_t/r\) and \(e_t=\Delta_t-A_tv\). Then \(e_0=0\) and \(e_t'=\nabla b_t(X_tz)e_t+R_t\), where
+\[
+R_t=\frac{b_t(X_tz+r\Delta_t)-b_t(X_tz)-r\,\nabla b_t(X_tz)\,\Delta_t}{r}.
+\]
+\leavevmode\phantomsection\label{nt:Lambda}Let \(\Gamma_\Lambda\) be the set of \(z\) with \(\int_0^N\|\nabla b_t(X_tz)\|\,dt\le\log\Lambda\). With \(C_N=\int_0^N\|\nabla b_t\|_{L^1}\,dt\), the measure of its complement is at most \(C_N/\log\Lambda\), and on \(\Gamma_\Lambda\) the propagator of the linear equation has norm at most \(\Lambda\). Let \(\tau\) be the first time at which \(|e_t|=1\), and \(\tau=N\) if there is none. Then \(\sup_{t\le\tau}|e_t|\le\Lambda\int_0^\tau|R_t|\,dt\), and if \(z\in\Gamma_\Lambda\) then \(|\Delta_t|\le\rho_*=\Lambda\rho+1\) before \(\tau\). The map \((z,z')\mapsto(X_tz,X_tz')\) preserves the measure of \(\T^d\times\T^d\). With \(z'=z+rv\), \(dv=r^{-d}dz'\), and \(x'-x=r\Delta_t\) for the shortest representative when \(r\) is small, we get, with \(1_{\{t<\tau\}}\) the indicator function,
+\[
+\int_{\Gamma_\Lambda}\int_{|v|\le\rho}1_{\{t<\tau\}}|R_t|\,dv\,dz\le\int_{\T^d}\int_{|\bar v|\le\rho_*}\Bigl|\frac{b_t(x+r\bar v)-b_t(x)}{r}-\nabla b_t(x)\,\bar v\Bigr|\,d\bar v\,dx .
+\]
+For \(b_t\in W^{1,1}\) the right side tends to \(0\) as \(r\to0\), and it is at most \(C\,\|\nabla b_t\|_{L^1}\) with \(C\) depending on \(\rho_*\) and \(d\). Integrating in \(t\) and using dominated convergence, \(\int_0^\tau|R_t|\,dt\to0\) in \(L^1\) on \(\Gamma_\Lambda\times\{|v|\le\rho\}\). Hence \(\sup_{t\le\tau}|e_t|\to0\) in measure there, so the measure of \(\{\tau<N\}\) tends to \(0\). Finally let \(\Lambda\to\infty\).
+\end{proof}
+
+\section{The Ruelle inequality in \texorpdfstring{\(W^{1,1}\)}{W11}}\label{sec:w11}
+
+\leavevmode\phantomsection\label{nt:fA}For invertible \(A\) let \(\xi=\eta_1-A\eta_0\), with density \(f_A(x)=\int_{\R^d}g(v)\,g(x+Av)\,dv\). Here \(|\nabla\log f_A|\le1\).
+
+\begin{lemma}\label{lem:Phi}
+The function \(\Phi\) is continuously differentiable on the invertible matrices, and for every matrix \(B\) of trace zero
+\[
+D\Phi(A)[BA]=\E\bigl[\nabla\log f_A(\xi)\cdot B\eta_1\bigr],\qquad\text{so that }|D\Phi(A)[BA]|\le d\,\|B\| .
+\]
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:J}For \(A\) in a compact set of invertible matrices, \(|x+Av|+|v|\ge c_0\,(|x|+|v|)\) with \(c_0>0\), so \(f_A\) and its derivative in \(A\) have exponential bounds in \(x\), and \(|\log f_A(x)|\le C(1+|x|)\). We may therefore differentiate \(\Phi(A)=-\int f_A\log f_A\) under the integral. For a matrix \(\dot A\) one has \(d_{\dot A}f_A=\operatorname{div}_xJ\) with \(J(x)=\int g(v)\,g(x+Av)\,\dot Av\,dv\), and \(\int d_{\dot A}f_A=0\). Hence
+\[
+D\Phi(A)[\dot A]=-\int_{\R^d}(\operatorname{div}J)\log f_A\,dx=\int_{\R^d}J\cdot\nabla\log f_A\,dx=\E\bigl[\nabla\log f_A(\xi)\cdot\dot A\eta_0\bigr].
+\]
+The functions \(f_A(x)\) and \(\nabla f_A(x)=\int g(v)\,\nabla g(x+Av)\,dv\) are continuous in \((A,x)\), since \(\nabla g\) is discontinuous only at the origin; hence \(D\Phi\) is continuous. For \(\dot A=BA\) use \(A\eta_0=\eta_1-\xi\) and
+\[
+\E\bigl[\nabla\log f_A(\xi)\cdot B\xi\bigr]=\int_{\R^d}\nabla f_A(x)\cdot Bx\,dx=-\operatorname{tr}B=0 .\qedhere
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:limit}
+\(\displaystyle\limsup_{\varepsilon=1/M,\ M\to\infty}\bigl(S_\varepsilon(N)-d\log\varepsilon\bigr)\le\int_{\T^d}\Phi(A_N(z))\,dz .\)
+\end{proposition}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:oone}Fix \(t\le N\) with \(b_t\in W^{1,1}\). The quotient \((b_t(y+\varepsilon v)-b_t(y))/\varepsilon\) tends to \(\nabla b_t(y)v\) in \(L^1\) and \(|\varepsilon s_t|\le1\), so by \cref{lem:derivative}
+\[
+S_\varepsilon'(t)=\E\bigl[\nabla b_t(y_t)\,\eta_1\cdot\varepsilon s_t(z+\varepsilon\eta_0,\,y_t+\varepsilon\eta_1)\bigr]+o(1).
+\]
+To find the limit of \(\varepsilon s_t\), substitute \(z+\varepsilon v\) for the integration variable in \eqref{eq:pt}:
+\[
+\varepsilon^dp_t(z+\varepsilon\eta_0,\,y_t+\varepsilon\eta_1)=\int_{\R^d}g(\eta_0-v)\Bigl[\sum_{k\in\Z^d}g\Bigl(\eta_1-\frac{\delta_t(z,v)}{\varepsilon}+\frac k\varepsilon\Bigr)\Bigr]dv,
+\]
+where \(\delta_t\) is as in \cref{sec:diff} with \(r=\varepsilon\). The sum is bounded uniformly for \(\varepsilon\le1\), and by \cref{lem:diff} it tends to \(g(\eta_1-A_t(z)v)\) in measure on compact sets of \((z,v,\eta_1)\): the term \(k=0\) converges and the others vanish in the limit. Hence the left side tends in measure to \(\int g(\eta_0-v)\,g(\eta_1-A_tv)\,dv=f_{A_t}(\eta_1-A_t\eta_0)\). The same computation with \(\nabla g\) in place of \(g\) in the sum gives \(\varepsilon^{d+1}\nabla_cp_t\to\nabla f_{A_t}(\eta_1-A_t\eta_0)\). Therefore \(\varepsilon s_t\to\nabla\log f_{A_t}(\eta_1-A_t\eta_0)\) in measure. By dominated convergence and \cref{lem:Phi} with \(B=\nabla b_t(y_t)\),
+\[
+S_\varepsilon'(t)\to\int_{\T^d}D\Phi(A_t(z))\bigl[\nabla b_t(X_tz)A_t(z)\bigr]dz=\int_{\T^d}\tfrac d{dt}\Phi(A_t(z))\,dz .
+\]
+By \eqref{eq:rate} the functions \(S_\varepsilon'\) are dominated by an integrable function. Integrating over \([0,N]\), using \(|\tfrac d{dt}\Phi(A_t(z))|\le d\,\|\nabla b_t(X_tz)\|\) to exchange the integrals, and using \eqref{eq:initial} gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:w11}]
+\leavevmode\phantomsection\label{nt:sigma}The covariance matrix of \(\eta_1-A\eta_0\) is \((d+1)(I+AA^{*})\). Since the Gaussian has the largest differential entropy among the densities with a given covariance,
+\[
+\Phi(A)\le C_d+\sum_{i=1}^d\log^+\sigma_i(A),
+\]
+where \(\sigma_i(A)\) are the singular values of \(A\). By \cref{lem:cubes} and \cref{prop:limit},
+\begin{equation}\label{eq:finiteN}
+h(X_1)\le\frac1N\int_{\T^d}\sum_{i=1}^d\log^+\sigma_i(A_N(z))\,dz+\frac{C_d'}N .
+\end{equation}
+\leavevmode\phantomsection\label{nt:F}Periodicity and uniqueness give the cocycle identity \(A_{n+1}(z)=A_1(X_nz)A_n(z)\) for integers \(n\ge0\), and Gronwall's inequality gives \(\log\|A_1(z)\|\le F(z)=\int_0^1\|\nabla b_s(X_sz)\|\,ds\), with \(F\in L^1(\T^d)\). By Oseledets' theorem~\cite{Oseledets}, for almost every \(z\),
+\[
+\frac1N\sum_{i=1}^d\log^+\sigma_i(A_N(z))\to\sum_i\lambda_i^+(z)\,m_i(z).
+\]
+The left side is at most \(\frac dN\sum_{n<N}F(X_1^nz)\), which converges in \(L^1\) by the ergodic theorem, so the functions on the left are uniformly integrable. Let \(N\to\infty\) in \eqref{eq:finiteN}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:half}]
+\leavevmode\phantomsection\label{nt:Vm}Let \(1\le m\le d\), let \(U\) be a \(d\times m\) matrix with orthonormal columns, and put \(V_t=A_t(z)U\). Then \(V_t\) has rank \(m\), \(V_t'=\nabla b_t(X_tz)V_t\), and
+\[
+\frac d{dt}\log\det(V_t^{*}V_t)=2\operatorname{tr}\bigl(\Pi_t\,\nabla b_t(X_tz)\bigr)=2\operatorname{tr}\bigl(\Pi_t\,\Sigma_t(X_tz)\bigr),
+\]
+where \(\Pi_t=V_t(V_t^{*}V_t)^{-1}V_t^{*}\) is the orthogonal projection onto the range of \(V_t\). By Ky Fan's maximum principle \(\operatorname{tr}(\Pi_t\Sigma_t)\) is at most the sum of the \(m\) largest eigenvalues of \(\Sigma_t\), hence at most \(\operatorname{tr}^+\Sigma_t\). The maximum of \(\det(U^{*}A^{*}AU)^{1/2}\) over such \(U\) is the product of the \(m\) largest singular values of \(A\), and \(\det(U^{*}U)=1\). Taking for \(m\) the number of singular values of \(A_N(z)\) larger than one (if there is none, the left side below is zero), we obtain
+\[
+\sum_{i=1}^d\log^+\sigma_i(A_N(z))\le\int_0^N\operatorname{tr}^+\Sigma_t(X_tz)\,dt .
+\]
+Insert this in \eqref{eq:finiteN}. Since \(X_t\) preserves the measure and \(b\) has period one,
+\[
+h(X_1)\le\int_0^1\int_{\T^d}\operatorname{tr}^+\Sigma_t(x)\,dx\,dt+\frac{C_d'}N,
+\]
+and we let \(N\to\infty\). For the second inequality, \(\Sigma_t\) has trace zero. If \(p\) of its eigenvalues are positive, then \(\operatorname{tr}^+\Sigma_t\le p\,\|\Sigma_t\|\), and it equals the sum of the absolute values of the other \(d-p\) eigenvalues, so it is also at most \((d-p)\,\|\Sigma_t\|\). Finally \(\min(p,d-p)\le\lfloor d/2\rfloor\) and \(\|\Sigma_t\|\le\|\nabla b_t\|\).
+\end{proof}
+
+\section{Mixing of many colours}\label{sec:colour}
+
+The method also bounds how fast a flow can hide which of many sets a point started in. Here \(b\in L^1(0,T;BV)\) is divergence free, \(X\) is the flow of \cref{lem:flow}, and no periodicity is needed.
+
+\begin{proposition}\label{prop:colour}
+\leavevmode\phantomsection\label{nt:kappa}Let \(\kappa\) be a finite measurable partition of \(\T^d\), read as the random variable \(\kappa=\kappa(z)\), and let \(w_t=X_tz+\varepsilon\eta_1\). Then for every \(\varepsilon>0\)
+\[
+H(\kappa\mid w_T)-H(\kappa\mid w_0)\le d\int_0^T|Db_t|\,dt .
+\]
+\end{proposition}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:pj}The pair \((\kappa,w_t)\) has the density \(p_t(j,c)=\int_{\{\kappa=j\}}G_\varepsilon(c-X_tz)\,dz\), and \(\sum_jp_t(j,c)=1\). Hence \(H(\kappa\mid w_t)\) is the entropy \(-\sum_j\int p_t\log p_t\,dc\) of the pair, since \(w_t\) is uniform. The proof of \cref{lem:derivative} applies with \(j\) in place of \(a\), as \(|\nabla_cp_t(j,c)|\le p_t(j,c)/\varepsilon\), and \eqref{eq:rate} follows.
+\end{proof}
+
+\begin{corollary}\label{cor:colour}
+Let \(\ell=1/L\) with \(L\) a positive integer, \(\ell\ge\varepsilon\), let \(\kappa\) be the partition into cubes of side \(\ell\), and \(K=L^d\). If \(H(\kappa\mid w_T)\ge\beta\log K\) with \(\beta\in(0,1]\), then
+\[
+d\int_0^T|Db_t|\,dt\ge\beta\log K-c_d,
+\]
+where \(c_d\) depends only on \(d\).
+\end{corollary}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:ell}At time \(0\) one has \(w_0=z+\varepsilon\eta_1\). Writing \(z=\ell(q+\phi)\) as in the proof of \cref{lem:cubes}, the difference of the cube indices of \(w_0\) and \(z\) is \(\lfloor\phi+(\varepsilon/\ell)\eta_1\rfloor\), whose entropy is bounded by a constant \(c_d\) because \(\varepsilon\le\ell\). Hence \(H(\kappa\mid w_0)\le c_d\), and \cref{prop:colour} applies.
+\end{proof}
+
+\leavevmode\phantomsection\label{nt:gamma}For \(\ell=\varepsilon^\gamma\) with \(\gamma\in(0,1]\) (and \(1/\ell\) an integer), mixing the colours down to scale \(\varepsilon\) in the sense \(H(\kappa\mid w_T)\ge\beta\log K\) costs at least \(\beta\gamma|\log\varepsilon|-c_d/d\). For a fixed number of colours the corollary gives only a constant. For mixing the half-torus stripe, lower bounds which grow as \(\varepsilon\to0\) are proved in~\cite{Leccese}, and they are stronger than what this method gives.
+
+\section{Open problems}\label{sec:open}
+
+The entropy bounds above concern the metric entropy of \(X_1\) with respect to the Lebesgue measure. Nothing is claimed about topological entropy: for a \(BV\) field the map \(X_1\) is defined only almost everywhere and need not have a continuous representative. The following questions are left open.
+
+
+\begin{enumerate}
+\item \emph{The Ruelle inequality for \(BV\).} \Cref{lem:derivative}, \eqref{eq:rate} and \cref{lem:cubes} hold for \(BV\) fields. What fails is the limit in \cref{prop:limit}: the difference quotients of \(b_t\) do not converge in \(L^1\) when \(Db_t\) has a singular part, and the derivative in measure of Bianchini and De Nitti~\cite{BDN} can jump where trajectories cross the jump set. Is \(\lim S_\varepsilon'\) controlled by the absolutely continuous part of the flow derivative, or can the singular part of \(Db_t\) produce entropy that the Lyapunov exponents do not see?
+\item \emph{Pesin's formula in \(W^{1,1}\).} Is \(h(X_1)=\int\sum_i\lambda_i^+m_i\,dx\)? This is known for \(W^{1+\theta,1}\)~\cite{BCJPesin}. The noisy pair remembers only the initial and the final time, so it bounds the entropy from above and gives no lower bound.
+\item \emph{The symmetric part in \(BV\).} Is it true for \(BV\) fields that
+\[
+h(X_1)\le\int_0^1\Bigl(\int_{\T^d}\operatorname{tr}^+\Sigma_t\,dx+\frac12\,|D^sb_t|(\T^d)\Bigr)dt\,?
+\]
+For \(W^{1,1}\) fields this is \cref{cor:half}. On the singular part the symmetric part of \(f\otimes\nu\) has the eigenvalues \(\pm\frac12\), and \(0\) when \(d\ge3\), because \(f\cdot\nu=0\), while \cref{prop:singular} only gives the factor \(\alpha_d\ge4/\pi\). The argument stops in \eqref{eq:rate}, where the score \(s_t\) is replaced by its largest possible size and the angle between \(s_t\) and the increment of \(b_t\) is lost. The proof of \cref{thm:w11} recovers that angle only in the limit, where the derivative of the flow is available. It is also not known to us whether the factor \(\lfloor d/2\rfloor\) in \cref{cor:half} is sharp as a bound for the entropy.
+\item \emph{Compressible flows.} \leavevmode\phantomsection\label{nt:compr}Call \(b\) nearly incompressible if the continuity equation has a solution which is bounded above and below by positive constants. Let \(\mu\) be an invariant probability of \(X_1\) with bounded density, let \(h_\mu(X_1)\) be the entropy with respect to \(\mu\), and let \(\varrho_t\) be the density of \((X_t)_\#\mu\). The second identity in the proof of \cref{lem:derivative} uses that the marginal of \(w_t\) is uniform; for another density it acquires a term with the divergence of \(b_t\). By \cref{rem:compressible}, there is no bound of \(h_\mu(X_1)\) in terms of \(d\), \(\int_0^1|Db_t|\,dt\) and \(\|\varrho_0\|_\infty\) alone. For nearly incompressible fields in \(W^{1,1}\), does the Ruelle inequality \(h_\mu(X_1)\le\int_{\T^d}\sum_i\lambda_i^+m_i\,d\mu\) hold? For maps which preserve an absolutely continuous measure \(\mu\) and have a Lusin--Lipschitz exponent in \(L^p(\mu)\), \(p>1\), the inequality is~\cite[Theorem~5.2]{BCJ}.
+\item \emph{Two colours.} Can a coarse-grained entropy give the growing lower bounds which~\cite{Leccese} proves for mixing the half-torus stripe? The bound of \cref{prop:colour} is then empty, because the entropy of two colours is at most \(\log 2\), so one would need a functional which records the scale at which the colours are mixed.
+\end{enumerate}
+
+\begin{remark}\label{rem:compressible}
+\leavevmode\phantomsection\label{nt:example}For compressible fields there is no bound for the entropy in terms of \(d\), \(\int_0^1|Db_t|\,dt\) and the density at time zero alone. Let \(d\ge2\). There are smooth fields \(b^{(n)}\) of period one, \(n=1,2,\dots\), with \(\int_0^1|Db^{(n)}_t|\,dt\) bounded independently of \(n\), such that \(X_1\) preserves the Lebesgue measure, the images of that measure under the maps \(X_t\) have smooth positive densities which are at most \(n\), and \(h(X_1)=nh_0\) with \(h_0>0\) independent of \(n\).
+
+\leavevmode\phantomsection\label{nt:radial}To construct them, let \(\mathcal B\) be the ball of radius \(1/8\) about the origin, and let \(\chi\in C^\infty([0,\infty))\) be nonnegative and nonincreasing, equal to \(1\) on \([0,1]\) and to \(0\) on \([2,\infty)\). Put \(\lambda=(\log n)/d\), \(r_n=n^{-1/d}\) and \(\mathfrak c_t(x)=-\lambda x\,\chi(8|x|e^{\lambda t})\) for \(0\le t\le1\), a smooth field supported in the ball of radius \(e^{-\lambda t}/4\), and let \(\mathcal K_t\) be its flow and \(\mathcal K=\mathcal K_1\). In the variable \(\mathfrak s=8|x|e^{\lambda t}\) the radial equation is \(\mathfrak s'=\lambda\mathfrak s(1-\chi(\mathfrak s))\), with a nonnegative and nondecreasing right side. So \(\mathfrak s\) does not decrease, its derivative in the initial value is at least one, and therefore \(\det D\mathcal K_t\ge e^{-\lambda td}\ge1/n\) for \(0\le t\le1\). Moreover \(\mathcal Kx=r_nx\) on \(\mathcal B\). Since \(\|\nabla\mathfrak c_t\|\le C_\chi\lambda\), with \(C_\chi\) depending only on \(\chi\), and \(\int_0^1\lambda e^{-\lambda td}\,dt\le1/d\), the integral \(\int_0^1\int_{\T^d}\|\nabla\mathfrak c_t\|\,dx\,dt\) is bounded independently of \(n\).
+
+\leavevmode\phantomsection\label{nt:katok}Katok's Bernoulli diffeomorphism of a disc preserves area, has positive entropy, and can be taken flat to the identity at the boundary~\cite{Katok}, \cite[Proposition~4.1]{CHPZ}. Place it in the disc of radius \(1/32\), extended by the identity. By Smale's theorem~\cite{Smale} it is isotopic to the identity through diffeomorphisms which are the identity near the boundary of the disc of radius \(1/16\), and composing with the maps given by Moser's argument~\cite{Moser} makes every map of the isotopy area preserving without changing its two ends. After a change of time which is flat at the ends, the isotopy is the flow over one period of a smooth divergence free field of period one. For \(d>2\) multiply this planar field by a smooth cut-off in the other coordinates, supported in the ball of radius \(1/16\) and equal to one on the ball of radius \(1/32\). We obtain a smooth divergence free field \(\mathcal V_t\) of period one, supported in \(\mathcal B\), whose time-one map \(\mathcal F\) preserves the Lebesgue measure and has entropy \(h_0>0\); for \(d>2\) this is because on the invariant set where the cut-off equals one, \(\mathcal F\) is the product of the planar map and the identity. The field \(nr_n\mathcal V_{nt}(x/r_n)\) has the time-one map \(\mathcal F_n^n\), where \(\mathcal F_n(x)=r_n\mathcal F(x/r_n)\), and the integral of the norm of its derivative over \(\T^d\times(0,1)\) equals that of \(\mathcal V\), because \(nr_n^d=1\) and \(\mathcal V\) has period one.
+
+Let \(b^{(n)}\) follow \(\mathfrak c\), then the rescaled field, then \(\mathfrak c\) backwards, each during a third of the period, with time changes which are flat at the ends. Then \(X_1=\mathcal K^{-1}\circ\mathcal F_n^n\circ\mathcal K=\mathcal F^n\), so that \(X_1\) preserves the Lebesgue measure and \(h(X_1)=nh_0\). During the first third the densities are at most \(n\). During the middle third the field is supported in \(\mathcal K(\mathcal B)\), where the density is the constant \(n\), and it does not change the density. The last third runs through the densities of the first in reverse order. Finally, \(\int_0^1|Db^{(n)}_t|\,dt\) is at most twice the integral for \(\mathfrak c\) plus the integral for \(\mathcal V\).
+\end{remark}
+
+
+\section*{Data and software availability}
+No computer code or data are used. The source of this paper and of its figures is at \url{https://github.com/yspennstate/bv-flow-entropy}. The Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/} and the Math Brain method at \url{https://github.com/yspennstate/math-brain-public}; the methods of the project are described in~\cite{MathBrainRepo,MathBrainPaper,BrainFramework}.
+
+\section*{Acknowledgments}
+The question answered here was posed by E.~Bru\'e, M.~Colombo and C.~J.~P.~Johansson~\cite{BCJ}. The proofs rest on the theory of flows of DiPerna and Lions, Ambrosio, Colombo and Figalli~\cite{DPL,ACF}. Differentiability in measure is due to Le Bris and Lions~\cite{LBL}, and the rank one theorem for singular derivatives to Alberti~\cite{Alberti}. The research was carried out within the Brain framework~\cite{BrainFramework}, in which many Claude and Codex agents work, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper}. The systems that worked on this paper are named in the declaration below.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+\section*{\large Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The project uses Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author chose the project and its goals and directed the work. Claude agents (Anthropic), running the model Claude Sonnet 5.6, worked on this paper one after another or separately, passing written notes. They took Question~1.3 of~\cite{BCJ} as a target, found and wrote the proofs of \cref{thm:bv,thm:w11,cor:half,prop:singular,prop:colour,cor:colour} and of the statements in \cref{rem:planar,rem:compressible}, checked \cref{thm:bv,thm:w11,cor:half,prop:singular,prop:colour,cor:colour}, \cref{lem:flow} and \cref{rem:planar,rem:compressible} in separate readings, drew the figures and wrote the text. No proof assistant and no numerical computation were used, and nothing has been formally verified. The author is responsible for every mathematical claim, every citation and any remaining error, and for decisions concerning dissemination.
+
+\begin{thebibliography}{99}
+
+\bibitem{Alberti} G.~Alberti, Rank one property for derivatives of functions with bounded variation, \emph{Proc. Roy. Soc. Edinburgh Sect. A} \textbf{123} (1993), 239--274. \url{https://doi.org/10.1017/S030821050002566X}.
+
+\bibitem{ACM} G.~Alberti, G.~Crippa and A.~L.~Mazzucato, Exponential self-similar mixing by incompressible flows, \emph{J. Amer. Math. Soc.} \textbf{32} (2019), 445--490. \url{https://doi.org/10.1090/jams/913}.
+
+\bibitem{ACF} L.~Ambrosio, M.~Colombo and A.~Figalli, Existence and uniqueness of maximal regular flows for non-smooth vector fields, \emph{Arch. Ration. Mech. Anal.} \textbf{218} (2015), 1043--1081. \url{https://doi.org/10.1007/s00205-015-0875-9}. Numbered statements are cited from arXiv:1406.3701.
+
+\bibitem{ALM} L.~Ambrosio, M.~Lecumberry and S.~Maniglia, Lipschitz regularity and approximate differentiability of the DiPerna--Lions flow, \emph{Rend. Sem. Mat. Univ. Padova} \textbf{114} (2005), 29--50.
+
+\bibitem{Ambrosio} L.~Ambrosio, Transport equation and Cauchy problem for \(BV\) vector fields, \emph{Invent. Math.} \textbf{158} (2004), 227--260. \url{https://doi.org/10.1007/s00222-004-0367-2}.
+
+\bibitem{BDN} S.~Bianchini and N.~De Nitti, Differentiability in measure of the flow associated with a nearly incompressible BV vector field, \emph{Arch. Ration. Mech. Anal.} \textbf{246} (2022), 659--734. \url{https://doi.org/10.1007/s00205-022-01820-1}.
+
+\bibitem{BonicattoMarconi} P.~Bonicatto and E.~Marconi, Regularity estimates for the flow of BV autonomous divergence-free vector fields in \(\mathbb{R}^2\), \emph{Comm. Partial Differential Equations} \textbf{46} (2021), 2235--2267. \url{https://doi.org/10.1080/03605302.2021.1931883}. Numbered statements are cited from arXiv:1910.03277.
+
+\bibitem{BorrinNariyoshi} H.~Borrin and J.~F.~Nariyoshi, Quantitative Osgood regularity for DiPerna--Lions flows, arXiv:2608.08337, 2026.
+
+\bibitem{BouchutCrippa} F.~Bouchut and G.~Crippa, Lagrangian flows for vector fields with gradient given by a singular integral, \emph{J. Hyperbolic Differ. Equ.} \textbf{10} (2013), 235--282. \url{https://doi.org/10.1142/S0219891613500100}.
+
+\bibitem{BRC} A.~Bou-Rabee and W.~Cooperman, Superexponential mixing with shears and rotations, arXiv:2612.03858, 2026.
+
+\bibitem{Bressan} A.~Bressan, A lemma and a conjecture on the cost of rearrangements, \emph{Rend. Sem. Mat. Univ. Padova} \textbf{110} (2003), 97--102. arXiv:math/0302228.
+
+\bibitem{BN} E.~Bru\'e and Q.-H.~Nguyen, Sharp regularity estimates for solutions of the continuity equation drifted by Sobolev vector fields, \emph{Anal. PDE} \textbf{14} (2021), 2539--2559. \url{https://doi.org/10.2140/apde.2021.14.2539}.
+
+\bibitem{BCDPJ} E.~Bru\'e, M.~Colombo, G.~De Philippis and C.~J.~P.~Johansson, Regularity estimates in transport equations via heat flow and quantitative differentiation, arXiv:2607.13751, 2026.
+
+\bibitem{BCJ} E.~Bru\'e, M.~Colombo and C.~J.~P.~Johansson, Lyapunov exponents, entropy and mixing for DiPerna--Lions flows, arXiv:2510.02921, 2025.
+
+\bibitem{BCJPesin} E.~Bru\'e, M.~Colombo and C.~J.~P.~Johansson, Pesin's entropy formula for non-smooth maps and flows, arXiv:2612.11268, 2026.
+
+\bibitem{CHPZ} J.~Chen, H.~Hu, Y.~Pesin and K.~Zhang, The essential coexistence phenomenon in Hamiltonian dynamics, arXiv:1901.07713, 2019. Numbered statements are cited from version~2.
+
+\bibitem{Cooperman} W.~Cooperman, Exponential mixing by shear flows, \emph{SIAM J. Math. Anal.} \textbf{55} (2023), 7513--7528. \url{https://doi.org/10.1137/22M1513861}.
+
+\bibitem{CDL} G.~Crippa and C.~De Lellis, Estimates and regularity results for the DiPerna--Lions flow, \emph{J. Reine Angew. Math.} \textbf{616} (2008), 15--46. \url{https://doi.org/10.1515/CRELLE.2008.016}.
+
+\bibitem{DPL} R.~J.~DiPerna and P.-L.~Lions, Ordinary differential equations, transport theory and Sobolev spaces, \emph{Invent. Math.} \textbf{98} (1989), 511--547. \url{https://doi.org/10.1007/BF01393835}.
+
+\bibitem{HSS} M.~Had\v{z}i\'c, A.~Seeger, C.~K.~Smart and B.~Street, Singular integrals and a problem on mixing flows, \emph{Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire} \textbf{35} (2018), 921--943. \url{https://doi.org/10.1016/j.anihpc.2017.09.001}.
+
+\bibitem{HuysmansSaid} L.~Huysmans and A.~R.~Said, Mixing estimates for passive scalar transport by \(BV\) vector fields, arXiv:2504.03023, 2025.
+
+\bibitem{IKX} G.~Iyer, A.~Kiselev and X.~Xu, Lower bounds on the mix norm of passive scalars advected by incompressible enstrophy-constrained flows, \emph{Nonlinearity} \textbf{27} (2014), 973--985. \url{https://doi.org/10.1088/0951-7715/27/5/973}.
+
+\bibitem{JabinODE} P.-E.~Jabin, Differential equations with singular fields, \emph{J. Math. Pures Appl.} \textbf{94} (2010), 597--621. \url{https://doi.org/10.1016/j.matpur.2010.07.001}.
+
+\bibitem{Jabin} P.-E.~Jabin, Critical non-Sobolev regularity for continuity equations with rough velocity fields, \emph{J. Differential Equations} \textbf{260} (2016), 4739--4757. \url{https://doi.org/10.1016/j.jde.2015.11.028}.
+
+\bibitem{JM} C.~J.~P.~Johansson and G.~Mescolini, Topological entropy is generically infinite for non-Lipschitz velocity fields, arXiv:2604.01077, 2026.
+
+\bibitem{Katok} A.~Katok, Bernoulli diffeomorphisms on surfaces, \emph{Ann. of Math.} \textbf{110} (1979), 529--547. \url{https://doi.org/10.2307/1971237}.
+
+\bibitem{LBL} C.~Le Bris and P.-L.~Lions, Renormalized solutions of some transport equations with partially \(W^{1,1}\) velocities and applications, \emph{Ann. Mat. Pura Appl.} \textbf{183} (2004), 97--130. \url{https://doi.org/10.1007/s10231-003-0082-4}.
+
+\bibitem{Leccese} G.~M.~Leccese, Mixing estimates beyond Bressan's conjecture, arXiv:2612.11075, 2026.
+
+\bibitem{Leger} F.~L\'eger, A new approach to bounds on mixing, \emph{Math. Models Methods Appl. Sci.} \textbf{28} (2018), 829--849. \url{https://doi.org/10.1142/S0218202518500215}.
+
+\bibitem{Moser} J.~Moser, On the volume elements on a manifold, \emph{Trans. Amer. Math. Soc.} \textbf{120} (1965), 286--294. \url{https://doi.org/10.1090/S0002-9947-1965-0182927-5}.
+
+\bibitem{QHNguyen} Q.-H.~Nguyen, Quantitative estimates for regular Lagrangian flows with \(BV\) vector fields, \emph{Comm. Pure Appl. Math.} \textbf{74} (2021), 1129--1192. \url{https://doi.org/10.1002/cpa.21992}.
+
+\bibitem{Oseledets} V.~I.~Oseledec, A multiplicative ergodic theorem. Characteristic Ljapunov exponents of dynamical systems (Russian), \emph{Trudy Moskov. Mat. Ob\v{s}\v{c}.} \textbf{19} (1968), 179--210; English translation in \emph{Trans. Moscow Math. Soc.} \textbf{19} (1968), 197--231.
+
+\bibitem{Ruelle} D.~Ruelle, An inequality for the entropy of differentiable maps, \emph{Bol. Soc. Brasil. Mat.} \textbf{9} (1978), 83--87. \url{https://doi.org/10.1007/BF02584795}.
+
+\bibitem{Seis} C.~Seis, Maximal mixing by incompressible fluid flows, \emph{Nonlinearity} \textbf{26} (2013), 3279--3289. \url{https://doi.org/10.1088/0951-7715/26/12/3279}.
+
+\bibitem{Smale} S.~Smale, Diffeomorphisms of the \(2\)-sphere, \emph{Proc. Amer. Math. Soc.} \textbf{10} (1959), 621--626. \url{https://doi.org/10.1090/S0002-9939-1959-0112149-8}.
+
+\bibitem{Walters} P.~Walters, \emph{An introduction to ergodic theory}, Graduate Texts in Mathematics 79, Springer, 1982.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}; repository \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+
+\section*{Notation}
+{\small\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.19\textwidth} >{\raggedright\arraybackslash}p{0.39\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} >{\raggedright\arraybackslash}p{0.21\textwidth} @{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\(d,\ \R^d,\ \Z^d,\ \T^d\) & dimension; Euclidean space, integer lattice, flat torus with Lebesgue measure & \cref{sec:intro} & \hyperref[nt:setting]{p.~\pageref*{nt:setting}} \\
+\noalign{\vskip3pt}
+\(b,\ X\) & velocity field and its regular Lagrangian flow & \cref{sec:intro} & \hyperref[nt:X]{p.~\pageref*{nt:X}} \\
+\noalign{\vskip3pt}
+\(b_t,\ X_t,\ X_1^N\) & their values at time \(t\); \(N\)-th iterate of \(X_1\) & \cref{sec:intro} & \hyperref[nt:setting]{p.~\pageref*{nt:setting}} \\
+\noalign{\vskip3pt}
+\(L^1\) & Lebesgue space of integrable functions & \cref{sec:intro} & \hyperref[nt:setting]{p.~\pageref*{nt:setting}} \\
+\noalign{\vskip3pt}
+\(L^p\) & Lebesgue space of \(p\)-integrable functions & \cref{sec:intro} & \hyperref[nt:lp]{p.~\pageref*{nt:lp}} \\
+\noalign{\vskip3pt}
+\(L^1_{\mathrm{loc}}\) & locally integrable functions & \cref{sec:flow} & \hyperref[nt:loc]{p.~\pageref*{nt:loc}} \\
+\noalign{\vskip3pt}
+\(L^\infty\) & bounded functions & \cref{sec:diff} & \hyperref[nt:LBL]{p.~\pageref*{nt:LBL}} \\
+\noalign{\vskip3pt}
+\(\operatorname{div}\) & divergence & \cref{sec:intro} & \hyperref[nt:setting]{p.~\pageref*{nt:setting}} \\
+\noalign{\vskip3pt}
+\(\alpha_d,\ \Gamma(\cdot),\ \pi,\ \|A\|_F\) & value of \(\psi\) on unit matrices of rank one; Euler Gamma function and the circle constant in it; Frobenius norm & \cref{sec:intro} & \hyperref[nt:alpha]{p.~\pageref*{nt:alpha}} \\
+\noalign{\vskip3pt}
+\(y,\ \eta\) & a point of the torus and a noise vector in the outline of the proof & \cref{sec:intro} & \hyperref[nt:idea]{p.~\pageref*{nt:idea}} \\
+\noalign{\vskip3pt}
+\(h(X_1)\) & metric entropy of the time-one map & \cref{sec:intro} & \hyperref[nt:setting]{p.~\pageref*{nt:setting}} \\
+\noalign{\vskip3pt}
+\(|Db_t|,\ \|\cdot\|\) & total variation of \(Db_t\) on the torus; operator norm & \cref{sec:intro} & \hyperref[nt:Db]{p.~\pageref*{nt:Db}} \\
+\noalign{\vskip3pt}
+\(BV,\ SBV,\) \(W^{1,1},\ W^{1,p},\) \(W^{1+\theta,1},\ p,\ \theta\) & bounded variation, special bounded variation and Sobolev classes, \(\theta\in(0,1)\), \(p>1\) & \cref{sec:intro} & \hyperref[nt:spaces]{p.~\pageref*{nt:spaces}} \\
+\noalign{\vskip3pt}
+\(h^1\) & local Hardy space & \cref{sec:intro} & \hyperref[nt:hardy]{p.~\pageref*{nt:hardy}} \\
+\noalign{\vskip3pt}
+\(\lambda_i,\ m_i,\ \lambda^+\) & Lyapunov exponents, multiplicities, positive part & \cref{sec:intro} & \cref{thm:w11} \\
+\noalign{\vskip3pt}
+\(\Sigma_t,\ \operatorname{tr},\) \(\operatorname{tr}^+\) & symmetric part of \(\nabla b_t\); trace; sum of the positive eigenvalues & \cref{sec:intro} & \hyperref[nt:Sigma]{p.~\pageref*{nt:Sigma}} \\
+\noalign{\vskip3pt}
+\(\psi(A),\ \eta_1\) & \(\E|A\eta_1|\); the random vector in it & \cref{sec:intro} & \hyperref[nt:psi]{p.~\pageref*{nt:psi}} \\
+\noalign{\vskip3pt}
+\(D^sb_t\) & singular part of \(Db_t\) & \cref{sec:intro} & \hyperref[nt:psi]{p.~\pageref*{nt:psi}} \\
+\noalign{\vskip3pt}
+\(\mathcal N,\ L_\varepsilon,\ \varepsilon\) & in \cref{rem:planar}: exceptional set, Lipschitz constant outside it, bound for its measure & \cref{sec:intro} & \hyperref[nt:planar]{p.~\pageref*{nt:planar}} \\
+\noalign{\vskip3pt}
+\(\mathcal W_\delta,\ \delta\) & points within distance \(\delta\) of the sides of the squares of \(Q\); the distance & \cref{sec:intro} & \hyperref[nt:count]{p.~\pageref*{nt:count}} \\
+\noalign{\vskip3pt}
+\(\vartheta,\ \mathcal E_N,\ J_N\) & allowed fraction of visits to \(\mathcal W_\delta\), points which respect it, number of small squares & \cref{sec:intro} & \hyperref[nt:count]{p.~\pageref*{nt:count}} \\
+\noalign{\vskip3pt}
+\(\Psi,\ \zeta(x),\ T_*,\ s\) & maximal regular flow on \(\R^d\), its time of existence, the time horizon, a time variable & \cref{sec:flow} & \hyperref[nt:Psi]{p.~\pageref*{nt:Psi}} \\
+\noalign{\vskip3pt}
+\(\Psi'\) & lift of a second flow & \cref{sec:flow} & \hyperref[nt:Psitwo]{p.~\pageref*{nt:Psitwo}} \\
+\noalign{\vskip3pt}
+\(g,\ Z_d\) & noise density \(e^{-|x|}/Z_d\) and its normalising constant & \cref{sec:blur} & \hyperref[nt:g]{p.~\pageref*{nt:g}} \\
+\noalign{\vskip3pt}
+\(\eta_0,\eta_1\) & independent noise vectors with density \(g\) & \cref{sec:blur} & \hyperref[nt:g]{p.~\pageref*{nt:g}} \\
+\noalign{\vskip3pt}
+\(\E,\ I,\ A^{*}\) & expectation, identity matrix, transpose & \cref{sec:blur,sec:w11} & \hyperref[nt:g]{p.~\pageref*{nt:g}}\par\vspace{4pt}\hyperref[nt:sigma]{p.~\pageref*{nt:sigma}} \\
+\noalign{\vskip3pt}
+\(\varepsilon,\ G_\varepsilon,\ k\) & noise scale; periodised noise density; lattice vector & \cref{sec:blur} & \hyperref[nt:G]{p.~\pageref*{nt:G}} \\
+\noalign{\vskip3pt}
+\(z,\ u,\ y_t,\ w_t\) & uniform point, noisy start, image \(X_tz\), noisy image & \cref{sec:blur} & \hyperref[nt:pair]{p.~\pageref*{nt:pair}} \\
+\noalign{\vskip3pt}
+\(w_0\) & noisy image at time zero & \cref{sec:bv} & \hyperref[nt:wzero]{p.~\pageref*{nt:wzero}} \\
+\noalign{\vskip3pt}
+\(w_N,\ y_N,\ p_N\) & noisy image, image and density at time \(N\) & \cref{sec:bv} & \hyperref[nt:Q]{p.~\pageref*{nt:Q}}\par\vspace{4pt}\hyperref[nt:qphi]{p.~\pageref*{nt:qphi}} \\
+\noalign{\vskip3pt}
+\(w_T\) & noisy image at time \(T\) & \cref{sec:colour} & \hyperref[nt:kappa]{p.~\pageref*{nt:kappa}} \\
+\noalign{\vskip3pt}
+\(p_t(a,c),\ a,\ c\) & density of \((u,w_t)\) and its arguments & \cref{sec:blur} & \eqref{eq:pt}, \hyperref[nt:pt]{p.~\pageref*{nt:pt}} \\
+\noalign{\vskip3pt}
+\(S_\varepsilon(t),\) \(S_\varepsilon',\ s_t\) & differential entropy of \((u,w_t)\), its time derivative; gradient of \(\log p_t\) in the second variable & \cref{sec:blur} & \hyperref[nt:S]{p.~\pageref*{nt:S}}, \eqref{eq:derivative} \\
+\noalign{\vskip3pt}
+\(C_\varepsilon,\ C_d\) & constants depending on \(\varepsilon\) and \(d\), resp.\ on \(d\) & \cref{sec:blur,sec:bv} & \hyperref[nt:Ceps]{p.~\pageref*{nt:Ceps}}\par\vspace{4pt}\hyperref[nt:Cd]{p.~\pageref*{nt:Cd}} \\
+\noalign{\vskip3pt}
+\(C_d',\ c_d\) & further constants depending on the dimension & \cref{sec:w11,sec:colour} & \hyperref[nt:sigma]{p.~\pageref*{nt:sigma}}\par\vspace{4pt}\hyperref[nt:ell]{p.~\pageref*{nt:ell}} \\
+\noalign{\vskip3pt}
+\(c_0,\ C\) & positive constants in the bounds for a compact set of matrices & \cref{sec:w11} & \hyperref[nt:J]{p.~\pageref*{nt:J}} \\
+\noalign{\vskip3pt}
+\(o(1)\) & a term tending to zero as \(\varepsilon\to0\) & \cref{sec:w11} & \hyperref[nt:oone]{p.~\pageref*{nt:oone}} \\
+\noalign{\vskip3pt}
+\(\ent(\cdot),\ \Phi(A)\) & differential entropy; \(\ent(\eta_1-A\eta_0)\) & \cref{sec:bv} & \hyperref[nt:Phi]{p.~\pageref*{nt:Phi}} \\
+\noalign{\vskip3pt}
+\(M,\ Q,\ Qx,\) \((\Z/M\Z)^d\) & \(M=1/\varepsilon\) cubes per side, indexed by residues; the partition into these cubes; index of the cube of \(x\) & \cref{sec:bv} & \hyperref[nt:Q]{p.~\pageref*{nt:Q}} \\
+\noalign{\vskip3pt}
+\(H(\cdot),\ H(\cdot\mid\cdot)\) & Shannon entropy and conditional entropy (for a discrete variable) & \cref{sec:bv} & \hyperref[nt:Q]{p.~\pageref*{nt:Q}} \\
+\noalign{\vskip3pt}
+\(q,\ \phi,\ \lfloor\cdot\rfloor\) & integer and fractional parts of \(Mz\); integer part & \cref{sec:bv} & \hyperref[nt:qphi]{p.~\pageref*{nt:qphi}} \\
+\noalign{\vskip3pt}
+\(h(X_N,Q)\) & entropy of a map relative to a partition & \cref{sec:bv} & \hyperref[nt:hQ]{p.~\pageref*{nt:hQ}} \\
+\noalign{\vskip3pt}
+\(N\) & number of periods & \cref{sec:bv} & \hyperref[nt:Cd]{p.~\pageref*{nt:Cd}} \\
+\noalign{\vskip3pt}
+\(\omega_t,\ \mu_t\) & polar decomposition \(Db_t=\omega_t\mu_t\) with \(\mu_t=|Db_t|\) & \cref{sec:bv} & \hyperref[nt:polar]{p.~\pageref*{nt:polar}} \\
+\noalign{\vskip3pt}
+\(b^\sharp\) & a mollification of \(b_t\) & \cref{sec:bv} & \hyperref[nt:polar]{p.~\pageref*{nt:polar}} \\
+\noalign{\vskip3pt}
+\(f,\ \nu\) & unit vectors of the rank one matrix \(\omega_t=f\otimes\nu\) & \cref{sec:bv} & \hyperref[nt:rankone]{p.~\pageref*{nt:rankone}} \\
+\noalign{\vskip3pt}
+\(\nabla b_t\) & weak derivative of a \(W^{1,1}\) field; absolutely continuous part of \(Db_t\) & \cref{sec:diff} & \hyperref[nt:A]{p.~\pageref*{nt:A}} \\
+\noalign{\vskip3pt}
+\(A_t(z)\) & derivative in measure of the flow & \cref{sec:diff} & \hyperref[nt:A]{p.~\pageref*{nt:A}} \\
+\noalign{\vskip3pt}
+\(r,\ v,\ \delta_t(z,v)\) & increment size and direction; lift of \(X_t(z+rv)-X_tz\) & \cref{sec:diff} & \hyperref[nt:delta]{p.~\pageref*{nt:delta}} \\
+\noalign{\vskip3pt}
+\(\rho\) & radius of the set of directions \(v\) & \cref{sec:diff} & \hyperref[nt:rho]{p.~\pageref*{nt:rho}} \\
+\noalign{\vskip3pt}
+\(x,\ x',\ z'\) & further points of the torus & \cref{sec:diff} & \hyperref[nt:Lambda]{p.~\pageref*{nt:Lambda}} \\
+\noalign{\vskip3pt}
+\(\Delta_t,\ e_t,\ R_t\) & the quotient \(\delta_t/r\), its error, the source term of the error & \cref{sec:diff} & \hyperref[nt:R]{p.~\pageref*{nt:R}} \\
+\noalign{\vskip3pt}
+\(\Gamma_\Lambda,\ \Lambda\) & points whose integral of \(\|\nabla b\|\) along the orbit is at most \(\log\Lambda\); the threshold & \cref{sec:diff} & \hyperref[nt:Lambda]{p.~\pageref*{nt:Lambda}} \\
+\noalign{\vskip3pt}
+\(C_N,\ \tau,\ \rho_*,\ \bar v\) & integral of \(\|\nabla b_t\|_{L^1}\) up to time \(N\), exit time, the bound \(\Lambda\rho+1\), integration variable & \cref{sec:diff} & \hyperref[nt:Lambda]{p.~\pageref*{nt:Lambda}} \\
+\noalign{\vskip3pt}
+\(\xi,\ f_A\) & \(\eta_1-A\eta_0\) and its density & \cref{sec:w11} & \hyperref[nt:fA]{p.~\pageref*{nt:fA}} \\
+\noalign{\vskip3pt}
+\(D\Phi(A)[\cdot],\ B\) & derivative of \(\Phi\); a matrix of trace zero & \cref{sec:w11} & \cref{lem:Phi} \\
+\noalign{\vskip3pt}
+\(\dot A,\ d_{\dot A}f_A,\ J,\ \operatorname{div}_x\) & matrix direction; derivative of \(f_A\) in it; the vector field whose divergence in \(x\) it is & \cref{sec:w11} & \hyperref[nt:J]{p.~\pageref*{nt:J}} \\
+\noalign{\vskip3pt}
+\(\sigma_i(A),\ \log^+,\ A_N\) & singular values of \(A\); \(\max(\log,0)\); the derivative of the flow at time \(N\) & \cref{sec:w11} & \hyperref[nt:sigma]{p.~\pageref*{nt:sigma}} \\
+\noalign{\vskip3pt}
+\(F,\ n,\ A_1\) & integral of \(\|\nabla b\|\) along an orbit over one period; number of a period; derivative of the flow after one period & \cref{sec:w11} & \hyperref[nt:F]{p.~\pageref*{nt:F}} \\
+\noalign{\vskip3pt}
+\(m,\ U,\ U^{*},\) \(V_t,\ V_t^{*},\ \Pi_t\) & a rank, a \(d\times m\) matrix with orthonormal columns, \(A_tU\), their transposes, projection onto the range of \(V_t\) & \cref{sec:w11} & \hyperref[nt:Vm]{p.~\pageref*{nt:Vm}} \\
+\noalign{\vskip3pt}
+\(T\) & length of the time interval for colourings & \cref{sec:colour} & \hyperref[nt:kappa]{p.~\pageref*{nt:kappa}} \\
+\noalign{\vskip3pt}
+\(\kappa,\ j\) & partition of initial positions, and its label & \cref{sec:colour} & \hyperref[nt:kappa]{p.~\pageref*{nt:kappa}}\par\vspace{4pt}\hyperref[nt:pj]{p.~\pageref*{nt:pj}} \\
+\noalign{\vskip3pt}
+\(\ell,\ L,\ K,\ \beta\) & side \(\ell=1/L\) of the coloured cubes, their number \(K=L^d\), the fraction of \(\log K\) & \cref{sec:colour} & \cref{cor:colour}, \hyperref[nt:ell]{p.~\pageref*{nt:ell}} \\
+\noalign{\vskip3pt}
+\(\gamma\) & exponent in \(\ell=\varepsilon^\gamma\) & \cref{sec:colour} & \hyperref[nt:gamma]{p.~\pageref*{nt:gamma}} \\
+\noalign{\vskip3pt}
+\(\mu,\ h_\mu,\) \((X_t)_\#\mu,\ \varrho_t\) & invariant probability of \(X_1\), entropy with respect to it, its image under \(X_t\) and the density of the image & \cref{sec:open} & \hyperref[nt:compr]{p.~\pageref*{nt:compr}} \\
+\noalign{\vskip3pt}
+\(b^{(n)},\ n,\ h_0\) & fields of \cref{rem:compressible}, their index, entropy of \(\mathcal F\) & \cref{sec:open} & \hyperref[nt:example]{p.~\pageref*{nt:example}} \\
+\noalign{\vskip3pt}
+\(\mathcal B,\ \chi,\ C^\infty,\) \(\lambda,\ r_n\) & ball of radius \(1/8\), smooth cut-off, smooth functions, rate \((\log n)/d\), factor \(n^{-1/d}\) & \cref{sec:open} & \hyperref[nt:radial]{p.~\pageref*{nt:radial}} \\
+\noalign{\vskip3pt}
+\(\mathfrak c_t,\ \mathcal K_t,\ \mathcal K,\) \(\mathfrak s,\ C_\chi,\) \(\det,\ \circ\) & radial field, its flow and time-one map, rescaled radius, constant depending on \(\chi\), determinant, composition & \cref{sec:open} & \hyperref[nt:radial]{p.~\pageref*{nt:radial}} \\
+\noalign{\vskip3pt}
+\(\mathcal V_t,\ \mathcal F,\ \mathcal F_n\) & divergence free field made from Katok's map, its time-one map, the rescaled map & \cref{sec:open} & \hyperref[nt:katok]{p.~\pageref*{nt:katok}} \\
+\end{longtable}
+}
+\end{document}

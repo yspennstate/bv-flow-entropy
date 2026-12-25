@@ -1,0 +1,32 @@
+\documentclass[11pt,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ent}{\mathcal{H}}
+\begin{document}
+\begin{tikzpicture}[scale=3.6,>=stealth]
+\draw (0,0) rectangle (1,1);
+\foreach \k in {0.2,0.4,0.6,0.8}{\draw[gray!45] (\k,0)--(\k,1); \draw[gray!45] (0,\k)--(1,\k);}
+\fill (0.30,0.46) circle (0.014) node[below left] {\(z\)};
+\draw[dashed,blue!70!black] (0.30,0.46) circle (0.15);
+\fill[blue!70!black] (0.38,0.56) circle (0.014) node[above right,fill=white,inner sep=1pt] {\(u=z+\varepsilon\eta_0\)};
+\draw[->] (1.12,0.5) -- node[above] {\(X_t\)} (1.48,0.5);
+\begin{scope}[shift={(1.6,0)}]
+\draw (0,0) rectangle (1,1);
+\begin{scope}
+\clip (0,0) rectangle (1,1);
+\foreach \k in {-0.4,-0.2,0,0.2,0.4,0.6,0.8,1,1.2}{
+\draw[gray!45] plot[domain=0:1,samples=40] ({\x},{\k+0.14*sin(360*\x)});
+\draw[gray!45] plot[domain=0:1,samples=40] ({\k+0.22*sin(360*\x)},{\x});}
+\end{scope}
+\fill (0.50,0.40) circle (0.014) node[below right,fill=white,inner sep=1pt] {\(y_t=X_tz\)};
+\draw[dashed,red!70!black] (0.50,0.40) circle (0.15);
+\fill[red!70!black] (0.42,0.52) circle (0.014) node[above=3pt,fill=white,inner sep=1pt] {\(w_t=y_t+\varepsilon\eta_1\)};
+\end{scope}
+\end{tikzpicture}
+\end{document}

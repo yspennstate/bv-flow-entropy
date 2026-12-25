@@ -1,0 +1,24 @@
+\documentclass[11pt,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ent}{\mathcal{H}}
+\begin{document}
+\begin{tikzpicture}[scale=1,>=stealth]
+\fill[gray!18] (-0.65,-1.6) rectangle (0,1.6);
+\draw[very thick] (0,-1.6) -- (0,1.6) node[above] {jump set};
+\foreach \k in {-1.2,-0.4,0.4,1.2}{
+\draw[->,blue!70!black] (-1.6,\k-0.3) -- (-1.6,\k+0.3);
+\draw[->,red!70!black] (1.6,\k+0.3) -- (1.6,\k-0.3);}
+\draw[->] (0,-0.9) -- node[below] {\(\nu\)} (0.9,-0.9);
+\fill (-0.3,0.3) circle (1.6pt) node[left] {\(y\)};
+\fill (0.35,0.8) circle (1.6pt) node[right] {\(y+v\)};
+\draw[dashed] (-0.3,0.3) -- (0.35,0.8);
+\draw[<->] (-0.65,-1.85) -- node[below] {width \(|\nu\cdot v|\)} (0,-1.85);
+\end{tikzpicture}
+\end{document}
